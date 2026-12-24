@@ -2,7 +2,7 @@
 
 import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
-import { User, LogOut, Settings, LogIn } from 'lucide-react';
+import { UserCircle, SignOut, GearSix, SignIn, CalendarDots } from '@phosphor-icons/react/dist/ssr';
 import { useAuth } from '@/context/AuthContext';
 
 export default function ProfileDropdown() {
@@ -35,7 +35,7 @@ export default function ProfileDropdown() {
         className="flex items-center justify-center w-10 h-10 rounded-full bg-[#0E7C66]/50 border border-[#0E7C66]/40 text-emerald-100 hover:bg-[#0E7C66]/80 hover:text-white transition-all shadow-sm"
         aria-label="Profile menu"
       >
-        <User className="w-5 h-5" />
+        <UserCircle size={22} weight="duotone" />
       </button>
 
       {isOpen && (
@@ -51,7 +51,7 @@ export default function ProfileDropdown() {
                 className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                 onClick={() => setIsOpen(false)}
               >
-                <User className="w-4 h-4 mr-3 text-gray-400" />
+                <UserCircle size={18} weight="duotone" className="mr-3 text-gray-400" />
                 Show Profile
               </Link>
               <Link
@@ -59,9 +59,7 @@ export default function ProfileDropdown() {
                 className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                 onClick={() => setIsOpen(false)}
               >
-                <svg className="w-4 h-4 mr-3 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-                </svg>
+                <CalendarDots size={18} weight="duotone" className="mr-3 text-gray-400" />
                 My Appointments
               </Link>
               <Link
@@ -69,14 +67,14 @@ export default function ProfileDropdown() {
                 className="flex items-center px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                 onClick={() => setIsOpen(false)}
               >
-                <Settings className="w-4 h-4 mr-3 text-gray-400" />
+                <GearSix size={18} weight="duotone" className="mr-3 text-gray-400" />
                 Edit Profile
               </Link>
               <button
                 onClick={handleLogout}
                 className="flex items-center w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors"
               >
-                <LogOut className="w-4 h-4 mr-3" />
+                <SignOut size={18} weight="duotone" className="mr-3" />
                 Logout
               </button>
             </>
@@ -90,7 +88,7 @@ export default function ProfileDropdown() {
                 className="flex items-center w-full px-4 py-2 text-sm text-gray-700 hover:bg-primary/5 hover:text-primary transition-colors"
                 onClick={() => setIsOpen(false)}
               >
-                <LogIn className="w-4 h-4 mr-3" />
+                <SignIn size={18} weight="duotone" className="mr-3" />
                 Login
               </Link>
             </>

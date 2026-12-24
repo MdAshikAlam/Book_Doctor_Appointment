@@ -1,5 +1,9 @@
 import React from 'react';
-import { Search, Calendar, CheckCircle2 } from 'lucide-react';
+import {
+  MagnifyingGlass,
+  CalendarDots,
+  CheckCircle,
+} from '@phosphor-icons/react/dist/ssr';
 import Section from './ui/Section';
 import Container from './ui/Container';
 import SectionHeader from './ui/SectionHeader';
@@ -9,24 +13,24 @@ const steps = [
   {
     title: "Search Doctors Near You",
     description: "Use your location to find verified doctors and clinics nearby.",
-    icon: Search
+    icon: MagnifyingGlass
   },
   {
     title: "Compare & Select",
     description: "Review doctor profiles, consultation fees, ratings, experience, and clinic details.",
-    icon: Calendar
+    icon: CalendarDots
   },
   {
     title: "Book Appointment",
     description: "Select an available slot and confirm your appointment instantly.",
-    icon: CheckCircle2
+    icon: CheckCircle
   }
 ];
 
 const stepStyles = [
-  { bg: "bg-orange-50", text: "text-orange-600" },
-  { bg: "bg-blue-50", text: "text-blue-600" },
-  { bg: "bg-green-50", text: "text-green-600" }
+  { bg: "bg-orange-50/90 border border-orange-100/80", text: "text-orange-600" },
+  { bg: "bg-blue-50/90 border border-blue-100/80", text: "text-blue-600" },
+  { bg: "bg-green-50/90 border border-green-100/80", text: "text-green-600" }
 ];
 
 const HowItWorks = () => {
@@ -63,8 +67,8 @@ const HowItWorks = () => {
                   </div>
 
                   {/* Icon Container with custom bg */}
-                  <div className={`w-16 h-16 rounded-2xl ${style.bg} ${style.text} flex items-center justify-center mb-8 relative z-10 transition-all duration-500 group-hover:scale-105`}>
-                    <Icon size={32} />
+                  <div className={`w-16 h-16 rounded-2xl ${style.bg} ${style.text} flex items-center justify-center mb-8 relative z-10 shadow-sm transition-all duration-500 group-hover:scale-105`}>
+                    <Icon size={32} weight="duotone" />
                   </div>
 
                   {/* Title - Card Title must use H3 */}

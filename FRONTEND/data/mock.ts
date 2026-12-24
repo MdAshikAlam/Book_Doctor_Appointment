@@ -1,4 +1,22 @@
-import { Heart, Brain, Baby, Bone, Activity, Eye, Ear, Smile, Stethoscope } from 'lucide-react';
+import type { ComponentType } from 'react';
+import {
+  Heartbeat,
+  Brain,
+  Baby,
+  Bone,
+  Eye,
+  Ear,
+  Tooth,
+  Stethoscope,
+} from '@phosphor-icons/react/dist/ssr';
+import { FaHandDots } from 'react-icons/fa6';
+
+export interface SpecialtyItem {
+  name: string;
+  icon: ComponentType<{ size?: number; className?: string; weight?: any }>;
+  isSolidIcon?: boolean;
+  count: number;
+}
 
 export const doctors = [
   {
@@ -33,14 +51,14 @@ export const doctors = [
   }
 ];
 
-export const specialties = [
-  { name: "Cardiology", icon: Heart, count: 120 },
+export const specialties: SpecialtyItem[] = [
+  { name: "Cardiology", icon: Heartbeat, count: 120 },
   { name: "Neurology", icon: Brain, count: 85 },
   { name: "Pediatrics", icon: Baby, count: 210 },
   { name: "Orthopedics", icon: Bone, count: 95 },
-  { name: "Dermatology", icon: Activity, count: 150 },
+  { name: "Dermatology", icon: FaHandDots, isSolidIcon: true, count: 150 },
   { name: "Eye Specialist (Ophthalmologist)", icon: Eye, count: 70 },
-  { name: "Dentist", icon: Smile, count: 180 },
+  { name: "Dentist", icon: Tooth, count: 180 },
   { name: "General Physician", icon: Stethoscope, count: 320 },
   { name: "ENT", icon: Ear, count: 55 },
 ];

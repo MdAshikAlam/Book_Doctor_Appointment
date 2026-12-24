@@ -32,6 +32,7 @@ import {
   Compass
 } from "lucide-react";
 import { getAvatarFallback, resolveImageUrl } from "@/lib/resolveImageUrl";
+import { cachedFetchJson, invalidateFrontendCache } from "@/lib/apiCache";
 import { useAuth } from "@/context/AuthContext";
 
 // Import global UI components
@@ -118,8 +119,10 @@ export default function DoctorProfilePage() {
       if (token) {
         headers["Authorization"] = `Bearer ${token}`;
       }
-      const res = await fetch(`${API_BASE_URL}/doctors/${doctorId}/reviews`, { headers });
-      const data = await res.json();
+      const data = await cachedFetchJson(`${API_BASE_URL}/doctors/${doctorId}/reviews`, {
+        headers,
+        ttlMs: 60_000,
+      });
       if (data.status === "success") {
         setReviewsList(data.data.reviews || []);
       }
@@ -199,9 +202,12 @@ export default function DoctorProfilePage() {
         setSubmitSuccess(true);
         setIsEditingReview(false);
         setTimeout(() => setSubmitSuccess(false), 5000);
+        invalidateFrontendCache('/doctors');
         // Refresh doctor profile details (to update average rating and count)
-        const docRes = await fetch(`${API_BASE_URL}/doctors/${doctor.slug || doctor._id}`);
-        const docData = await docRes.json();
+        const docData = await cachedFetchJson(`${API_BASE_URL}/doctors/${doctor.slug || doctor._id}`, {
+          bypassCache: true,
+          ttlMs: 120_000,
+        });
         if (docData.status === "success") {
           setDoctor(docData.data.doctor);
         }
@@ -276,8 +282,9 @@ export default function DoctorProfilePage() {
       try {
         setLoading(true);
         setError(null);
-        const res = await fetch(`${API_BASE_URL}/doctors/${id}`);
-        const data = await res.json();
+        const data = await cachedFetchJson(`${API_BASE_URL}/doctors/${id}`, {
+          ttlMs: 120_000,
+        });
 
         if (data.status === "success") {
           setDoctor(data.data.doctor);
@@ -306,8 +313,9 @@ export default function DoctorProfilePage() {
   // Fetch Similar Doctors
   useEffect(() => {
     if (doctor?.specialty) {
-      fetch(`${API_BASE_URL}/doctors?specialty=${encodeURIComponent(doctor.specialty)}`)
-        .then(res => res.json())
+      cachedFetchJson(`${API_BASE_URL}/doctors?specialty=${encodeURIComponent(doctor.specialty)}`, {
+        ttlMs: 120_000,
+      })
         .then(data => {
           if (data.status === "success") {
             const filtered = data.data.doctors.filter((d: any) => d._id !== doctor._id && d.slug !== doctor.slug);

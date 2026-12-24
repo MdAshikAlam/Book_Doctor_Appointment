@@ -2,6 +2,7 @@ import { Router } from 'express';
 import * as appointmentController from '../controllers/appointment.controller';
 import { protect } from '../middlewares/auth';
 import { branchHandler } from '../middlewares/branchHandler';
+import { invalidateCache } from '../middlewares/cache';
 
 const router = Router();
 
@@ -53,7 +54,7 @@ router.use(branchHandler);
  *       401:
  *         description: Not authorized
  */
-router.post('/', appointmentController.bookAppointment);
+router.post('/', invalidateCache('doctors:', 'analytics:'), appointmentController.bookAppointment);
 
 /**
  * @swagger
@@ -103,8 +104,8 @@ router.get('/my', appointmentController.getMyAppointments);
  *       200:
  *         description: Status updated successfully
  */
-router.patch('/:id/status', appointmentController.updateStatus);
-router.patch('/:id/reschedule', appointmentController.rescheduleAppointment);
-router.post('/call-next', appointmentController.callNextPatient);
+router.patch('/:id/status', invalidateCache('doctors:', 'analytics:'), appointmentController.updateStatus);
+router.patch('/:id/reschedule', invalidateCache('doctors:', 'analytics:'), appointmentController.rescheduleAppointment);
+router.post('/call-next', invalidateCache('doctors:', 'analytics:'), appointmentController.callNextPatient);
 
 export default router;

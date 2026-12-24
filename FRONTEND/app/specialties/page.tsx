@@ -50,6 +50,7 @@ import Section from '@/components/ui/Section';
 import Container from '@/components/ui/Container';
 import SectionHeader from '@/components/ui/SectionHeader';
 import Card from '@/components/ui/Card';
+import { cachedFetchJson } from '@/lib/apiCache';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000/api/v1';
 
@@ -131,8 +132,9 @@ function SpecialtiesList() {
     const fetchStates = async () => {
       try {
         setIsLoadingModalLocations(true);
-        const res = await fetch(`${API_BASE_URL}/utility/states`);
-        const data = await res.json();
+        const data = await cachedFetchJson(`${API_BASE_URL}/utility/states`, {
+          ttlMs: 24 * 60 * 60 * 1000,
+        });
         if (data.status === 'success') {
           setModalStates(data.data);
         }
@@ -156,8 +158,10 @@ function SpecialtiesList() {
       }
       try {
         setIsLoadingModalLocations(true);
-        const res = await fetch(`${API_BASE_URL}/utility/districts?state=${encodeURIComponent(selectedState)}`);
-        const data = await res.json();
+        const data = await cachedFetchJson(
+          `${API_BASE_URL}/utility/districts?state=${encodeURIComponent(selectedState)}`,
+          { ttlMs: 24 * 60 * 60 * 1000 }
+        );
         if (data.status === 'success') {
           setModalDistricts(data.data);
         }
@@ -257,8 +261,7 @@ function SpecialtiesList() {
           if (selectedState) url += `&state=${encodeURIComponent(selectedState)}`;
         }
 
-        const res = await fetch(url);
-        const data = await res.json();
+        const data = await cachedFetchJson(url, { ttlMs: 60_000 });
         if (data.status === 'success') {
           setSuggestions(data.data);
         }
@@ -292,8 +295,7 @@ function SpecialtiesList() {
   useEffect(() => {
     const fetchExactCounts = async () => {
       try {
-        const res = await fetch(`${API_BASE_URL}/doctors`);
-        const data = await res.json();
+        const data = await cachedFetchJson(`${API_BASE_URL}/doctors`, { ttlMs: 120_000 });
         if (data.status === 'success') {
           const counts: Record<string, number> = {};
           
@@ -356,8 +358,7 @@ function SpecialtiesList() {
       setError(null);
 
       // Try fetching all doctors and filter client-side for better specialty matching
-      const res = await fetch(`${API_BASE_URL}/doctors`);
-      const data = await res.json();
+      const data = await cachedFetchJson(`${API_BASE_URL}/doctors`, { ttlMs: 120_000 });
 
       if (data.status === 'success') {
         const allDoctors = data.data.doctors;

@@ -1,8 +1,10 @@
-import { LucideIcon, ArrowRight, Sparkles } from 'lucide-react';
+import type { ComponentType } from 'react';
+import { ArrowRight } from '@phosphor-icons/react/dist/ssr';
 
 interface SpecialtyCardProps {
   name: string;
-  icon: LucideIcon;
+  icon: ComponentType<{ size?: number; className?: string; weight?: any }>;
+  isSolidIcon?: boolean;
   count: number;
   onClick?: () => void;
   isActive?: boolean;
@@ -21,7 +23,7 @@ const getSpecialtyDescription = (name: string) => {
   return 'Highly trained medical professionals delivering next-gen diagnostics and specialized therapy.';
 };
 
-const SpecialtyCard = ({ name, icon: Icon, count, onClick, isActive }: SpecialtyCardProps) => {
+const SpecialtyCard = ({ name, icon: Icon, isSolidIcon, count, onClick, isActive }: SpecialtyCardProps) => {
   const description = getSpecialtyDescription(name);
   
   return (
@@ -42,9 +44,13 @@ const SpecialtyCard = ({ name, icon: Icon, count, onClick, isActive }: Specialty
           <div className={`w-16 h-16 rounded-2xl flex items-center justify-center transition-all duration-500 shadow-sm ${
             isActive 
               ? 'bg-[#0E7C66] text-white shadow-lg shadow-[#0E7C66]/30' 
-              : 'bg-slate-50 text-[#0E7C66] border border-slate-100 group-hover:bg-[#0E7C66] group-hover:text-white group-hover:shadow-lg group-hover:shadow-[#0E7C66]/25 group-hover:scale-105'
+              : 'bg-gradient-to-br from-[#F3F9F6] to-white text-[#0E7C66] border border-[#0E7C66]/15 group-hover:bg-[#0E7C66] group-hover:from-[#0E7C66] group-hover:to-[#0B6A59] group-hover:text-white group-hover:shadow-lg group-hover:shadow-[#0E7C66]/25 group-hover:scale-105'
           }`}>
-            <Icon size={26} className="group-hover:rotate-12 transition-transform duration-500" />
+            {isSolidIcon ? (
+              <Icon size={28} className="group-hover:scale-110 transition-transform duration-500" />
+            ) : (
+              <Icon size={30} weight="duotone" className="group-hover:scale-110 transition-transform duration-500" />
+            )}
           </div>
         </div>
 
@@ -67,7 +73,7 @@ const SpecialtyCard = ({ name, icon: Icon, count, onClick, isActive }: Specialty
       }`}>
         <span className="text-[#0E7C66] text-xs font-black flex items-center gap-2 uppercase tracking-widest">
           {isActive ? 'Selected Specialty' : 'Find Specialists'} 
-          <ArrowRight size={14} className="transform group-hover:translate-x-1 transition-transform" />
+          <ArrowRight size={14} weight="bold" className="transform group-hover:translate-x-1 transition-transform" />
         </span>
       </div>
 

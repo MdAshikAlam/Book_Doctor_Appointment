@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
+import { invalidateFrontendCache } from "@/lib/apiCache";
 import {
   Loader2,
   Calendar,
@@ -180,6 +181,7 @@ export default function MyAppointmentsPage() {
       const data = await res.json();
 
       if (data.status === "success") {
+        invalidateFrontendCache('/doctors');
         setAppointments(prev => prev.map(apt =>
           apt._id === id ? { ...apt, status: "cancelled" } : apt
         ));

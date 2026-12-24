@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Stethoscope, User, LogIn, X, MapPin, Calendar as CalendarIcon, Clock, Eye, EyeOff, CheckCircle2 } from "lucide-react";
 import { useAuth } from "@/context/AuthContext";
 import { getAvatarFallback, resolveImageUrl } from "@/lib/resolveImageUrl";
+import { cachedFetchJson, invalidateFrontendCache } from "@/lib/apiCache";
 
 // Import global UI components
 import Section from "@/components/ui/Section";
@@ -144,8 +145,9 @@ function AppointmentsForm() {
     const doctorId = searchParams.get("doctorId");
     if (doctorId) {
       // Fetch doctor details
-      fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL}/doctors/${doctorId}`)
-        .then(res => res.json())
+      cachedFetchJson(`${process.env.NEXT_PUBLIC_API_BASE_URL}/doctors/${doctorId}`, {
+        ttlMs: 120_000,
+      })
         .then(data => {
           if (data.status === 'success') {
             const doc = data.data.doctor;
@@ -240,6 +242,7 @@ function AppointmentsForm() {
       });
 
       if (response.ok) {
+        invalidateFrontendCache('/doctors');
         const docName = doctorInfo ? `Dr. ${doctorInfo.user?.name}` : (formData.doctor || "your doctor");
         const docAvatar = doctorInfo 
           ? (resolveImageUrl(doctorInfo.profileImage) || resolveImageUrl(doctorInfo.user?.avatar) || getAvatarFallback(doctorInfo.user?.name || ""))

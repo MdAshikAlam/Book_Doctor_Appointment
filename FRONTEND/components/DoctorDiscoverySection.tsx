@@ -2,35 +2,27 @@
 
 import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { 
-  Search, 
-  MapPin, 
-  Navigation, 
-  Video, 
-  Check, 
+  MagnifyingGlass, 
+  MapPinArea, 
+  NavigationArrow, 
   X, 
-  ShieldCheck, 
   Star, 
-  Clock, 
-  Filter, 
-  ChevronDown, 
-  ListFilter, 
-  RotateCcw, 
-  AlertCircle, 
-  Building2, 
-  Zap, 
-  Calendar,
-  Sparkles,
-  Loader2,
-  Stethoscope,
-  Smile,
-  Languages
-} from 'lucide-react';
+  SlidersHorizontal, 
+  CaretDown, 
+  Funnel, 
+  ArrowCounterClockwise, 
+  WarningCircle, 
+  Hospital, 
+  CircleNotch, 
+  Stethoscope
+} from '@phosphor-icons/react/dist/ssr';
 import { motion, AnimatePresence } from 'framer-motion';
 import { useLocation } from '@/context/LocationContext';
 import DoctorCard from './DoctorCard';
 import Section from './ui/Section';
 import Container from './ui/Container';
 import SectionHeader from './ui/SectionHeader';
+import { cachedFetchJson } from '@/lib/apiCache';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000/api/v1';
 
@@ -164,8 +156,9 @@ export default function DoctorDiscoverySection() {
     const fetchStates = async () => {
       try {
         setIsLoadingLocations(true);
-        const res = await fetch(`${API_BASE_URL}/utility/states`);
-        const data = await res.json();
+        const data = await cachedFetchJson(`${API_BASE_URL}/utility/states`, {
+          ttlMs: 24 * 60 * 60 * 1000,
+        });
         if (data.status === 'success') {
           setStates(data.data);
         }
@@ -189,8 +182,10 @@ export default function DoctorDiscoverySection() {
       }
       try {
         setIsLoadingLocations(true);
-        const res = await fetch(`${API_BASE_URL}/utility/districts?state=${encodeURIComponent(selectedState)}`);
-        const data = await res.json();
+        const data = await cachedFetchJson(
+          `${API_BASE_URL}/utility/districts?state=${encodeURIComponent(selectedState)}`,
+          { ttlMs: 24 * 60 * 60 * 1000 }
+        );
         if (data.status === 'success') {
           setDistricts(data.data);
         }
@@ -266,8 +261,7 @@ export default function DoctorDiscoverySection() {
           if (selectedState) url += `&state=${encodeURIComponent(selectedState)}`;
         }
 
-        const res = await fetch(url);
-        const data = await res.json();
+        const data = await cachedFetchJson(url, { ttlMs: 60_000 });
         if (data.status === 'success') {
           const docSuggs = data.data.doctors.map((d: any) => ({
             type: 'doctor',
@@ -339,8 +333,7 @@ export default function DoctorDiscoverySection() {
       }
 
       const url = `${API_BASE_URL}/doctors?${params.toString()}`;
-      const res = await fetch(url);
-      const data = await res.json();
+      const data = await cachedFetchJson(url, { ttlMs: 60_000 });
 
       if (data.status === 'success') {
         setDoctors(data.data.doctors);
@@ -440,7 +433,7 @@ export default function DoctorDiscoverySection() {
             {/* Search Input field */}
             <div className="lg:col-span-5 relative" ref={searchRef}>
               <div className="flex items-center bg-slate-50 border border-transparent focus-within:border-[#0E7C66]/20 focus-within:bg-white focus-within:shadow-md focus-within:shadow-teal-500/5 rounded-2xl px-4 py-3 transition-all group">
-                <Search size={18} className="text-slate-400 group-focus-within:text-[#0E7C66] transition-colors" />
+                <MagnifyingGlass size={18} weight="duotone" className="text-slate-400 group-focus-within:text-[#0E7C66] transition-colors" />
                 <input 
                   type="text" 
                   placeholder="Search doctor name, specialty, clinic, or symptoms..."
@@ -454,7 +447,7 @@ export default function DoctorDiscoverySection() {
                 />
                 {searchTerm && (
                   <button onClick={() => setSearchTerm('')} className="text-slate-400 hover:text-slate-600">
-                    <X size={14} />
+                    <X size={14} weight="bold" />
                   </button>
                 )}
               </div>
@@ -471,7 +464,7 @@ export default function DoctorDiscoverySection() {
                     {!lat && !lng && !selectedDistrict ? (
                       <div className="py-6 px-4 text-center text-slate-500 rounded-xl bg-slate-50/50 border border-slate-100/50">
                         <div className="w-10 h-10 bg-[#0E7C66]/10 text-[#0E7C66] rounded-full flex items-center justify-center mx-auto mb-3 animate-bounce">
-                          <MapPin className="w-5 h-5" />
+                          <MapPinArea size={20} weight="duotone" />
                         </div>
                         <p className="text-sm font-extrabold text-slate-900 mb-1">Location Required</p>
                         <p className="text-[11px] text-slate-400 font-bold leading-relaxed mb-4">
@@ -491,7 +484,7 @@ export default function DoctorDiscoverySection() {
                             disabled={isLocating}
                             className="w-full sm:w-auto px-4 py-2 rounded-xl bg-[#0E7C66] hover:bg-[#0B6A59] text-white text-[10px] font-black flex items-center justify-center gap-1.5 transition-all shadow-md shadow-[#0E7C66]/15 disabled:opacity-50"
                           >
-                            <Navigation className={`w-3 h-3 ${isLocating ? 'animate-spin' : ''}`} />
+                            <NavigationArrow size={12} weight="fill" className={isLocating ? 'animate-spin' : ''} />
                             {isLocating ? 'Detecting...' : 'Auto-Detect'}
                           </button>
                           
@@ -503,7 +496,7 @@ export default function DoctorDiscoverySection() {
                             }}
                             className="w-full sm:w-auto px-4 py-2 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 text-[10px] font-black flex items-center justify-center gap-1.5 transition-all"
                           >
-                            <MapPin className="w-3 h-3 text-slate-400" />
+                            <MapPinArea size={12} weight="duotone" className="text-slate-400" />
                             Select Manually
                           </button>
                         </div>
@@ -516,7 +509,7 @@ export default function DoctorDiscoverySection() {
                           className="w-full flex items-center gap-3 p-3 hover:bg-slate-50 rounded-xl transition-all text-left"
                         >
                           <div className="w-8 h-8 rounded-lg bg-teal-50 flex items-center justify-center text-primary text-xs font-black">
-                            {item.type === 'doctor' ? <Stethoscope size={16} /> : <Building2 size={16} />}
+                            {item.type === 'doctor' ? <Stethoscope size={16} weight="duotone" /> : <Hospital size={16} weight="duotone" />}
                           </div>
                           <div>
                             <p className="text-xs sm:text-sm font-extrabold text-slate-800">{item.name}</p>
@@ -546,7 +539,7 @@ export default function DoctorDiscoverySection() {
                   className="flex-grow flex items-center justify-between gap-2 bg-slate-50 hover:bg-white hover:shadow-md border border-slate-100/50 hover:border-slate-200 rounded-2xl px-4 py-3 transition-all text-left group"
                 >
                   <div className="flex items-center gap-2">
-                    <MapPin size={18} className="text-[#0E7C66]" />
+                    <MapPinArea size={18} weight="duotone" className="text-[#0E7C66]" />
                     <div>
                       <p className="text-[9px] font-black text-slate-400 uppercase tracking-wider leading-none mb-0.5">Location</p>
                       <p className="text-xs sm:text-sm font-black text-slate-800 leading-tight truncate max-w-[150px]">
@@ -554,7 +547,7 @@ export default function DoctorDiscoverySection() {
                       </p>
                     </div>
                   </div>
-                  <ChevronDown size={14} className="text-slate-400" />
+                  <CaretDown size={14} weight="bold" className="text-slate-400" />
                 </button>
 
                 <button
@@ -564,9 +557,9 @@ export default function DoctorDiscoverySection() {
                   title="Use Current Geolocation"
                 >
                   {isLocating ? (
-                    <Loader2 size={16} className="animate-spin" />
+                    <CircleNotch size={16} weight="bold" className="animate-spin" />
                   ) : (
-                    <Navigation size={16} className="rotate-45" />
+                    <NavigationArrow size={16} weight="fill" />
                   )}
                 </button>
               </div>
@@ -584,7 +577,7 @@ export default function DoctorDiscoverySection() {
                       <div className="flex justify-between items-center pb-2 border-b border-slate-100">
                         <span className="text-xs font-black text-slate-800 uppercase tracking-wider">Manual Location Selection</span>
                         <button onClick={() => setShowManualLocDropdown(false)} className="text-slate-400 hover:text-slate-600">
-                          <X size={14} />
+                          <X size={14} weight="bold" />
                         </button>
                       </div>
 
@@ -640,7 +633,7 @@ export default function DoctorDiscoverySection() {
                           }}
                           className="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5"
                         >
-                          <RotateCcw size={12} /> Clear Location
+                          <ArrowCounterClockwise size={12} weight="bold" /> Clear Location
                         </button>
                       )}
                     </div>
@@ -688,13 +681,13 @@ export default function DoctorDiscoverySection() {
               {/* GPS status hint below the radius box */}
               {!lat && (
                 <p className="text-[10px] font-bold text-slate-400 mt-1.5 text-right px-1 flex items-center justify-end gap-1">
-                  <Navigation size={10} className="text-slate-400" />
+                  <NavigationArrow size={10} weight="duotone" className="text-slate-400" />
                   Select to auto-enable GPS
                 </p>
               )}
               {lat && (
                 <p className="text-[10px] font-black text-[#0E7C66] mt-1.5 text-right px-1 flex items-center justify-end gap-1">
-                  <Navigation size={10} className="text-[#0E7C66]" />
+                  <NavigationArrow size={10} weight="fill" className="text-[#0E7C66]" />
                   GPS active · {radius} km range
                 </p>
               )}
@@ -734,12 +727,12 @@ export default function DoctorDiscoverySection() {
                     : 'bg-white border-slate-200 text-slate-600 hover:bg-slate-50'
                 }`}
               >
-                <Filter size={14} />
+                <SlidersHorizontal size={14} weight="duotone" />
                 Filters
               </button>
 
               <div className="flex items-center bg-white border border-slate-200 rounded-xl px-3 py-2">
-                <ListFilter size={13} className="text-slate-400 mr-2" />
+                <Funnel size={13} weight="duotone" className="text-slate-400 mr-2" />
                 <select
                   className="bg-transparent border-none text-xs font-bold text-slate-700 focus:ring-0 outline-none"
                   value={sort}
@@ -844,7 +837,7 @@ export default function DoctorDiscoverySection() {
                         >
                           {star === 0 ? 'Any' : (
                             <>
-                              <Star size={11} className="fill-amber-500 text-amber-500" />
+                              <Star size={11} weight="fill" className="text-amber-500" />
                               {star}+
                             </>
                           )}
@@ -889,7 +882,7 @@ export default function DoctorDiscoverySection() {
                         onClick={handleResetFilters}
                         className="flex items-center gap-1.5 text-xs font-black text-slate-400 hover:text-slate-600 border border-dashed border-slate-200 px-4 py-2 rounded-xl"
                       >
-                        <RotateCcw size={12} /> Reset All Filters
+                        <ArrowCounterClockwise size={12} weight="bold" /> Reset All Filters
                       </button>
                     </div>
                   )}
@@ -933,7 +926,7 @@ export default function DoctorDiscoverySection() {
             {/* Fallback Area Notification */}
             {(doctors.some(d => d.isFallback) || (selectedDistrict && doctors.length > 0 && doctors.every(d => d.district?.toLowerCase() !== selectedDistrict.toLowerCase()))) && (
               <div className="bg-amber-50 border border-amber-100 p-5 rounded-2xl mb-8 flex items-center gap-3 animate-in fade-in slide-in-from-top-4 duration-500 max-w-3xl mx-auto">
-                <AlertCircle className="text-amber-600 shrink-0" size={18} />
+                <WarningCircle weight="duotone" className="text-amber-600 shrink-0" size={18} />
                 <div>
                   <p className="text-amber-800 text-xs sm:text-sm font-bold">
                     {lat && lng
@@ -986,7 +979,7 @@ export default function DoctorDiscoverySection() {
                   className="bg-white hover:bg-slate-900 text-slate-800 hover:text-white px-8 py-3.5 rounded-2xl font-black text-xs transition-all border border-slate-200 hover:border-slate-950 shadow-md hover:shadow-xl shadow-slate-100 flex items-center gap-2 group"
                 >
                   Load More Specialists
-                  <ChevronDown size={14} className="group-hover:translate-y-0.5 transition-transform" />
+                  <CaretDown size={14} weight="bold" className="group-hover:translate-y-0.5 transition-transform" />
                 </button>
               </div>
             )}
@@ -995,7 +988,7 @@ export default function DoctorDiscoverySection() {
           /* Empty State */
           <div className="bg-white rounded-3xl p-16 text-center border border-slate-100 max-w-lg mx-auto shadow-xl shadow-slate-100/50">
             <div className="w-16 h-16 bg-slate-50 rounded-2xl flex items-center justify-center mx-auto mb-6 text-slate-300">
-              <Stethoscope className="w-8 h-8" />
+              <Stethoscope size={32} weight="duotone" />
             </div>
             <h3 className="text-xl font-black text-slate-900 mb-2">No Doctors Found</h3>
             <p className="text-slate-400 text-xs sm:text-sm font-bold leading-relaxed max-w-sm mx-auto mb-6">

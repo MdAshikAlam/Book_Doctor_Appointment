@@ -2,19 +2,14 @@ import Link from 'next/link';
 import { useMemo, useState } from 'react';
 import { 
   Star, 
-  Clock, 
-  MapPin, 
-  CheckCircle, 
-  Navigation, 
-  Video, 
-  Building2, 
-  Languages, 
-  ShieldCheck, 
-  Calendar, 
-  Sparkles, 
-  Zap,
+  SealCheck, 
+  NavigationArrow, 
+  VideoCamera, 
+  Hospital, 
+  Translate, 
+  CalendarCheck, 
   PhoneCall
-} from 'lucide-react';
+} from '@phosphor-icons/react/dist/ssr';
 import { getAvatarFallback, resolveImageUrl } from '@/lib/resolveImageUrl';
 
 interface DoctorCardProps {
@@ -96,7 +91,7 @@ const DoctorCard = ({
               />
             </div>
             <div className="absolute -bottom-1 -right-1 bg-white p-0.5 rounded-full shadow border border-slate-50">
-              <CheckCircle size={14} className="text-[#0E7C66] fill-[#F3F9F6]" />
+              <SealCheck size={15} weight="fill" className="text-[#0E7C66]" />
             </div>
           </div>
 
@@ -108,7 +103,7 @@ const DoctorCard = ({
               </h3>
               {/* Rating */}
               <div className="bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded-lg text-[10px] font-extrabold flex items-center shrink-0 border border-amber-100">
-                <Star size={10} className="mr-0.5 fill-amber-500 text-amber-500" /> 
+                <Star size={10} weight="fill" className="mr-0.5 text-amber-500" /> 
                 {rating.toFixed(1)}
               </div>
             </div>
@@ -118,7 +113,7 @@ const DoctorCard = ({
             </p>
 
             <div className="flex items-center gap-1 text-[11px] text-slate-500 font-bold leading-none">
-              <Building2 size={11} className="text-slate-400 shrink-0" />
+              <Hospital size={12} weight="duotone" className="text-[#0E7C66]/70 shrink-0" />
               <span>{clinicName}</span>
             </div>
           </div>
@@ -145,7 +140,7 @@ const DoctorCard = ({
           <div className="flex flex-wrap gap-1.5">
             {videoConsultation ? (
               <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-teal-50 border border-teal-100 text-teal-700 text-[10px] font-bold">
-                <Video size={10} /> Online
+                <VideoCamera size={11} weight="duotone" /> Online
               </span>
             ) : null}
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200/60 text-slate-600 text-[10px] font-bold">
@@ -155,7 +150,7 @@ const DoctorCard = ({
 
           {emergencyConsultation && (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 border border-rose-100 text-rose-700 text-[10px] font-extrabold uppercase tracking-wide animate-pulse shrink-0">
-              <PhoneCall size={9} /> Emergency
+              <PhoneCall size={10} weight="fill" /> Emergency
             </span>
           )}
         </div>
@@ -165,7 +160,7 @@ const DoctorCard = ({
           <div className="flex items-center justify-between text-[11px] text-slate-500 font-bold border-t border-slate-100 pt-3 mb-4 relative z-10">
             {languages && languages.length > 0 ? (
               <div className="flex items-center gap-1.5 min-w-0">
-                <Languages size={12} className="text-slate-400 shrink-0" />
+                <Translate size={13} weight="duotone" className="text-slate-400 shrink-0" />
                 <span className="truncate" title={languages.join(', ')}>
                   {languages.slice(0, 2).join(', ')}{languages.length > 2 ? '...' : ''}
                 </span>
@@ -173,7 +168,7 @@ const DoctorCard = ({
             ) : <div />}
             {formattedDistance && (
               <div className="flex items-center gap-1 text-primary shrink-0 font-extrabold">
-                <Navigation size={11} className="rotate-45" />
+                <NavigationArrow size={12} weight="fill" />
                 <span>{formattedDistance}</span>
               </div>
             )}
@@ -186,7 +181,7 @@ const DoctorCard = ({
         {/* Availability Banner */}
         <div className="flex items-center justify-between text-xs bg-emerald-50/40 border border-emerald-100/60 rounded-xl px-3 py-2">
           <div className="flex items-center gap-1.5 text-slate-600 font-bold">
-            <Calendar size={13} className="text-emerald-600" />
+            <CalendarCheck size={14} weight="duotone" className="text-emerald-600" />
             <span>Next: <span className="text-slate-800 font-black">{nextSlot || availability}</span></span>
           </div>
           {isAvailableToday && (

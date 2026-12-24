@@ -4,13 +4,13 @@ import React from 'react';
 import Link from 'next/link';
 import { 
   ArrowRight, 
-  MapPin, 
-  Building2, 
-  Calendar, 
-  Search, 
+  MapPinArea, 
+  Hospital, 
+  CalendarCheck, 
+  MagnifyingGlassPlus, 
   FileText, 
-  RefreshCw 
-} from 'lucide-react';
+  ArrowsClockwise 
+} from '@phosphor-icons/react/dist/ssr';
 import Hero from '@/components/Hero';
 import SpecialtyCard from '@/components/SpecialtyCard';
 import HowItWorks from '@/components/HowItWorks';
@@ -44,51 +44,51 @@ export default function Home() {
               {
                 title: "Location-Based Search",
                 description: "Discover healthcare professionals based on your location.",
-                icon: MapPin,
-                bg: "bg-orange-50",
+                icon: MapPinArea,
+                bg: "bg-orange-50/90 border border-orange-100/80",
                 text: "text-orange-600"
               },
               {
                 title: "Verified Clinics",
                 description: "Browse trusted clinics and healthcare centers.",
-                icon: Building2,
-                bg: "bg-green-50",
+                icon: Hospital,
+                bg: "bg-green-50/90 border border-green-100/80",
                 text: "text-green-600"
               },
               {
                 title: "Easy Appointment Booking",
                 description: "Book confirmed appointment slots within minutes.",
-                icon: Calendar,
-                bg: "bg-purple-50",
+                icon: CalendarCheck,
+                bg: "bg-purple-50/90 border border-purple-100/80",
                 text: "text-purple-600"
               },
               {
                 title: "Find Nearby Doctors",
                 description: "Search by specialty, symptoms, clinic, or treatment type.",
-                icon: Search,
-                bg: "bg-emerald-50",
+                icon: MagnifyingGlassPlus,
+                bg: "bg-emerald-50/90 border border-emerald-100/80",
                 text: "text-[#0E7C66]"
               },
               {
                 title: "Transparent Information",
                 description: "View doctor experience, consultation fees, and patient reviews before booking.",
                 icon: FileText,
-                bg: "bg-blue-50",
+                bg: "bg-blue-50/90 border border-blue-100/80",
                 text: "text-blue-600"
               },
               {
                 title: "Follow-Up Appointments",
                 description: "Manage repeat visits easily.",
-                icon: RefreshCw,
-                bg: "bg-cyan-50",
+                icon: ArrowsClockwise,
+                bg: "bg-cyan-50/90 border border-cyan-100/80",
                 text: "text-cyan-600"
               }
             ].map((feature, i) => {
               const Icon = feature.icon;
               return (
                 <Card key={i} className="hover:-translate-y-1.5 transition-all duration-300 flex flex-row gap-5 items-start">
-                  <div className={`w-16 h-16 rounded-2xl ${feature.bg} flex items-center justify-center ${feature.text} shrink-0`}>
-                    <Icon size={34} />
+                  <div className={`w-16 h-16 rounded-2xl ${feature.bg} flex items-center justify-center ${feature.text} shadow-sm shrink-0`}>
+                    <Icon size={32} weight="duotone" />
                   </div>
                   <div>
                     {/* Card Title must use H3 */}
@@ -124,7 +124,7 @@ export default function Home() {
               className="btn-secondary-custom shrink-0 group flex items-center gap-3"
             >
               View All Specialties
-              <ArrowRight size={18} className="transform group-hover:translate-x-1 transition-transform" />
+              <ArrowRight size={18} weight="bold" className="transform group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
 

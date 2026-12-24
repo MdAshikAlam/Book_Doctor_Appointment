@@ -11,6 +11,7 @@ import {
   X, ChevronLeft, ChevronRight
 } from "lucide-react";
 import { resolveImageUrl } from "../../../lib/resolveImageUrl";
+import { cachedFetchJson, invalidateFrontendCache } from "@/lib/apiCache";
 import { useAuth } from "@/context/AuthContext";
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000/api/v1";
@@ -134,8 +135,9 @@ export default function ClinicDetailsPage() {
       try {
         setLoading(true);
         setError(null);
-        const res = await fetch(`${API_BASE_URL}/clinics/${slug}`);
-        const data = await res.json();
+        const data = await cachedFetchJson(`${API_BASE_URL}/clinics/${slug}`, {
+          ttlMs: 120_000,
+        });
 
         if (data.status === "success") {
           setClinic(data.data.clinic);
@@ -156,8 +158,9 @@ export default function ClinicDetailsPage() {
 
   const fetchReviews = async (clinicId: string) => {
     try {
-      const res = await fetch(`${API_BASE_URL}/clinics/${clinicId}/reviews`);
-      const data = await res.json();
+      const data = await cachedFetchJson(`${API_BASE_URL}/clinics/${clinicId}/reviews`, {
+        ttlMs: 60_000,
+      });
       if (data.status === "success") {
         setReviews(data.data.reviews);
       }
@@ -196,9 +199,12 @@ export default function ClinicDetailsPage() {
       if (data.status === "success") {
         setNewReview({ rating: 5, comment: "" });
         setIsEditingReview(false);
+        invalidateFrontendCache('/clinics');
         fetchReviews(clinic._id);
-        const refreshRes = await fetch(`${API_BASE_URL}/clinics/${slug}`);
-        const refreshData = await refreshRes.json();
+        const refreshData = await cachedFetchJson(`${API_BASE_URL}/clinics/${slug}`, {
+          bypassCache: true,
+          ttlMs: 120_000,
+        });
         if (refreshData.status === "success") {
           setClinic(refreshData.data.clinic);
         }

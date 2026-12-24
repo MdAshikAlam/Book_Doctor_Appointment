@@ -3,10 +3,19 @@ import { Request, Response, NextFunction } from 'express';
 import * as doctorService from '../services/doctor.service';
 import * as clinicService from '../services/clinic.service';
 import { optionalProtect } from '../middlewares/auth';
+import { cacheResponse } from '../middlewares/cache';
 
 const router = Router();
 
-router.get('/', optionalProtect, async (req: Request, res: Response, next: NextFunction) => {
+router.get(
+  '/',
+  optionalProtect,
+  cacheResponse({
+    prefix: 'search',
+    ttlSeconds: 60,
+    cacheControl: 'public, max-age=30, stale-while-revalidate=60',
+  }),
+  async (req: Request, res: Response, next: NextFunction) => {
   try {
     const { query } = req;
 

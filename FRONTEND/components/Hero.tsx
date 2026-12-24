@@ -1,4 +1,4 @@
-import { ArrowRight, Check, Star } from 'lucide-react';
+import { ArrowRight, Check } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 
 const Hero = () => {
@@ -41,7 +41,7 @@ const Hero = () => {
               ].map((benefit, i) => (
                 <div key={i} className="flex items-center gap-2.5 justify-start">
                   <div className="w-5 h-5 rounded-full bg-[#0E7C66]/10 flex items-center justify-center text-[#0E7C66] shrink-0">
-                    <Check size={12} strokeWidth={3} />
+                    <Check size={12} weight="bold" />
                   </div>
                   <span className="text-xs font-bold text-slate-600">{benefit}</span>
                 </div>
@@ -54,7 +54,7 @@ const Hero = () => {
                 href="/specialties#doctor-listings"
                 className="btn-primary-custom w-full sm:w-auto"
               >
-                Find Doctors Near Me <ArrowRight size={16} />
+                Find Doctors Near Me <ArrowRight size={16} weight="bold" />
               </Link>
               <Link 
                 href="/specialties"
@@ -76,7 +76,7 @@ const Hero = () => {
                 className="text-[#0E7C66] hover:underline font-black flex items-center gap-0.5 group"
               >
                 Join our network
-                <ArrowRight size={12} className="transform group-hover:translate-x-0.5 transition-transform" />
+                <ArrowRight size={12} weight="bold" className="transform group-hover:translate-x-0.5 transition-transform" />
               </Link>
             </div>
           </div>

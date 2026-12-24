@@ -3,6 +3,7 @@ import * as doctorController from '../controllers/doctor.controller';
 import * as reviewController from '../controllers/review.controller';
 import { protect, restrictTo, optionalProtect, checkDoctorOwnership } from '../middlewares/auth';
 import { branchHandler } from '../middlewares/branchHandler';
+import { cacheResponse, invalidateCache } from '../middlewares/cache';
 import { UserRole } from '../models/User';
 
 const router = Router();
@@ -24,7 +25,17 @@ const router = Router();
  *       200:
  *         description: List of doctors
  */
-router.get('/', optionalProtect, branchHandler, doctorController.getDoctors);
+router.get(
+  '/',
+  optionalProtect,
+  branchHandler,
+  cacheResponse({
+    prefix: 'doctors:list',
+    ttlSeconds: 120,
+    scope: 'branch',
+  }),
+  doctorController.getDoctors
+);
 
 /**
  * @swagger
@@ -43,7 +54,13 @@ router.get('/', optionalProtect, branchHandler, doctorController.getDoctors);
  *         description: Doctor details
  */
 router.get('/pending', protect, restrictTo(UserRole.SUPER_ADMIN), doctorController.getPendingDoctors);
-router.patch('/:id/status', protect, restrictTo(UserRole.SUPER_ADMIN), doctorController.updateDoctorStatus);
+router.patch(
+  '/:id/status',
+  protect,
+  restrictTo(UserRole.SUPER_ADMIN),
+  invalidateCache('doctors:', 'search:', 'analytics:'),
+  doctorController.updateDoctorStatus
+);
 
 router.get(
   '/me',
@@ -53,13 +70,22 @@ router.get(
   doctorController.getMyProfile
 );
 
-router.get('/:id', doctorController.getDoctor);
+router.get(
+  '/:id',
+  cacheResponse({
+    prefix: 'doctors:detail',
+    ttlSeconds: 120,
+    cacheControl: 'public, max-age=60, stale-while-revalidate=120',
+  }),
+  doctorController.getDoctor
+);
 
 router.post(
   '/profile',
   protect,
   branchHandler,
   restrictTo(UserRole.DOCTOR),
+  invalidateCache('doctors:', 'search:', 'analytics:'),
   doctorController.createMyProfile
 );
 
@@ -68,6 +94,7 @@ router.post(
   protect,
   branchHandler,
   restrictTo(UserRole.ADMIN),
+  invalidateCache('doctors:', 'search:', 'analytics:'),
   doctorController.adminCreateDoctor
 );
 
@@ -77,6 +104,7 @@ router.patch(
   branchHandler,
   restrictTo(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.DOCTOR),
   checkDoctorOwnership,
+  invalidateCache('doctors:', 'search:', 'analytics:'),
   doctorController.adminUpdateDoctor
 );
 
@@ -86,6 +114,7 @@ router.delete(
   branchHandler,
   restrictTo(UserRole.ADMIN),
   checkDoctorOwnership,
+  invalidateCache('doctors:', 'search:', 'analytics:'),
   doctorController.deleteDoctor
 );
 
@@ -95,6 +124,7 @@ router.post(
   branchHandler,
   restrictTo(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.DOCTOR),
   checkDoctorOwnership,
+  invalidateCache('doctors:'),
   doctorController.generateAvailability
 );
 
@@ -104,6 +134,7 @@ router.post(
   branchHandler,
   restrictTo(UserRole.SUPER_ADMIN, UserRole.ADMIN, UserRole.DOCTOR),
   checkDoctorOwnership,
+  invalidateCache('doctors:'),
   doctorController.addLeave
 );
 
@@ -111,12 +142,17 @@ router.post(
 router.post(
   '/:id/reviews',
   protect,
+  invalidateCache('doctors:'),
   reviewController.createOrUpdateDoctorReview
 );
 
 router.get(
   '/:id/reviews',
   optionalProtect,
+  cacheResponse({
+    prefix: 'doctors:reviews',
+    ttlSeconds: 120,
+  }),
   reviewController.getDoctorReviews
 );
 

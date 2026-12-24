@@ -1,4 +1,4 @@
-import { Quote, Star } from 'lucide-react';
+import { Quotes, Star } from '@phosphor-icons/react/dist/ssr';
 
 interface TestimonialProps {
   name: string;
@@ -13,7 +13,7 @@ const Testimonial = ({ name, role, content, rating, avatarUrl }: TestimonialProp
     <div className="bg-white rounded-[2.5rem] p-10 border border-slate-100 shadow-lg shadow-slate-200/10 relative hover:shadow-2xl hover:shadow-[#0E7C66]/5 hover:-translate-y-1 transition-all duration-500 group flex flex-col justify-between h-full">
       {/* Premium Gradient Quote Watermark */}
       <div className="absolute top-8 right-10 text-[#0E7C66]/10 group-hover:text-[#0E7C66]/20 group-hover:scale-110 transition-all duration-500 pointer-events-none">
-        <Quote size={48} className="fill-current" />
+        <Quotes size={48} weight="duotone" />
       </div>
       
       <div>
@@ -23,7 +23,8 @@ const Testimonial = ({ name, role, content, rating, avatarUrl }: TestimonialProp
             <Star 
               key={i} 
               size={14}
-              className={`${i < rating ? 'text-amber-500 fill-current' : 'text-slate-200'}`} 
+              weight={i < rating ? 'fill' : 'regular'}
+              className={`${i < rating ? 'text-amber-500' : 'text-slate-200'}`} 
             />
           ))}
           <span className="text-[10px] font-black text-slate-500 ml-1 uppercase tracking-wider">{rating}.0 / 5.0</span>

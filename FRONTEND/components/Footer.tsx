@@ -1,22 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
-import { Heart, Mail, Phone, MapPin } from 'lucide-react';
-
-const FacebookIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" /></svg>
-);
-
-const TwitterIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" /></svg>
-);
-
-const InstagramIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5" /><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" /><line x1="17.5" y1="6.5" x2="17.51" y2="6.5" /></svg>
-);
-
-const LinkedinIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" /><rect x="2" y="9" width="4" height="12" /><circle cx="4" cy="4" r="2" /></svg>
-);
+import { Heart, EnvelopeSimple, Phone, MapPin } from '@phosphor-icons/react/dist/ssr';
+import { FaFacebookF, FaXTwitter, FaInstagram, FaLinkedinIn } from 'react-icons/fa6';
 
 const Footer = () => {
   return (
@@ -39,18 +24,18 @@ const Footer = () => {
               BookMyDoctor helps patients discover trusted doctors and clinics nearby while making healthcare access simpler, faster, and more transparent.
               We connect patients with healthcare providers through an easy-to-use appointment booking platform.
             </p>
-            <div className="flex space-x-4 pl-7">
-              <a href="#" className="text-emerald-100/50 hover:text-white transition-colors">
-                <FacebookIcon />
+            <div className="flex space-x-3 pl-7">
+              <a href="#" aria-label="Facebook" className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-emerald-100/70 hover:bg-[#0E7C66] hover:border-[#0E7C66] hover:text-white transition-all">
+                <FaFacebookF size={14} />
               </a>
-              <a href="#" className="text-emerald-100/50 hover:text-white transition-colors">
-                <TwitterIcon />
+              <a href="#" aria-label="X" className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-emerald-100/70 hover:bg-[#0E7C66] hover:border-[#0E7C66] hover:text-white transition-all">
+                <FaXTwitter size={14} />
               </a>
-              <a href="#" className="text-emerald-100/50 hover:text-white transition-colors">
-                <InstagramIcon />
+              <a href="#" aria-label="Instagram" className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-emerald-100/70 hover:bg-[#0E7C66] hover:border-[#0E7C66] hover:text-white transition-all">
+                <FaInstagram size={15} />
               </a>
-              <a href="#" className="text-emerald-100/50 hover:text-white transition-colors">
-                <LinkedinIcon />
+              <a href="#" aria-label="LinkedIn" className="w-9 h-9 rounded-full bg-white/5 border border-white/10 flex items-center justify-center text-emerald-100/70 hover:bg-[#0E7C66] hover:border-[#0E7C66] hover:text-white transition-all">
+                <FaLinkedinIn size={14} />
               </a>
             </div>
           </div>
@@ -84,15 +69,15 @@ const Footer = () => {
               <li><Link href="/contact" className="text-emerald-100/70 hover:text-white transition-colors">Contact Support</Link></li>
               <li><Link href="/about" className="text-emerald-100/70 hover:text-white transition-colors">About BookMyDoctor</Link></li>
               <li className="pt-2 border-t border-[#0e7c66]/20 flex items-center gap-2 text-emerald-100/60 text-xs font-semibold">
-                <Mail size={14} className="text-emerald-100/50" />
+                <EnvelopeSimple size={15} weight="duotone" className="text-emerald-100/60" />
                 <a href="mailto:support@example.com" className="hover:underline">support@example.com</a>
               </li>
               <li className="flex items-center gap-2 text-emerald-100/60 text-xs font-semibold">
-                <Phone size={14} className="text-emerald-100/50" />
+                <Phone size={15} weight="duotone" className="text-emerald-100/60" />
                 <span>+91 98765 43210</span>
               </li>
               <li className="flex items-start gap-2 text-emerald-100/60 text-xs font-semibold leading-tight">
-                <MapPin size={14} className="text-emerald-100/50 shrink-0 mt-0.5" />
+                <MapPin size={15} weight="duotone" className="text-emerald-100/60 shrink-0 mt-0.5" />
                 <span>Sector 62, Noida, Uttar Pradesh, 201301</span>
               </li>
             </ul>
@@ -105,7 +90,7 @@ const Footer = () => {
             &copy; {new Date().getFullYear()} BookMyDoctor India. Proudly built for digital healthcare accessibility.
           </p>
           <div className="flex items-center text-xs text-emerald-100/40 font-bold">
-            Made with <Heart className="w-3 h-3 mx-1 text-rose-500 fill-current" /> in India.
+            Made with <Heart size={13} weight="fill" className="mx-1 text-rose-500" /> in India.
           </div>
           <div className="flex space-x-6 font-bold">
             <Link href="/privacy" className="text-emerald-100/40 hover:text-white text-xs">Privacy Policy</Link>

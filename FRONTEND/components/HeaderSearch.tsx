@@ -1,10 +1,11 @@
 'use client';
 
 import { useState, useEffect, useRef } from 'react';
-import { Search, MapPin, ChevronDown, Loader2, Navigation } from 'lucide-react';
+import { MagnifyingGlass, MapPinArea, CaretDown, CircleNotch, NavigationArrow } from '@phosphor-icons/react/dist/ssr';
 import { useLocation } from '@/context/LocationContext';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getAvatarFallback, resolveImageUrl } from '@/lib/resolveImageUrl';
+import { cachedFetchJson } from '@/lib/apiCache';
 
 const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000/api/v1';
 
@@ -121,8 +122,9 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
     const fetchStates = async () => {
       try {
         setIsLoadingLocations(true);
-        const res = await fetch(`${API_BASE_URL}/utility/states`);
-        const data = await res.json();
+        const data = await cachedFetchJson(`${API_BASE_URL}/utility/states`, {
+          ttlMs: 24 * 60 * 60 * 1000,
+        });
         if (data.status === 'success') {
           setStates(data.data);
         }
@@ -144,8 +146,10 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
       }
       try {
         setIsLoadingLocations(true);
-        const res = await fetch(`${API_BASE_URL}/utility/districts?state=${encodeURIComponent(selectedState)}`);
-        const data = await res.json();
+        const data = await cachedFetchJson(
+          `${API_BASE_URL}/utility/districts?state=${encodeURIComponent(selectedState)}`,
+          { ttlMs: 24 * 60 * 60 * 1000 }
+        );
         if (data.status === 'success') {
           setDistricts(data.data);
         }
@@ -188,8 +192,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
           if (selectedState) url += `&state=${encodeURIComponent(selectedState)}`;
         }
 
-        const res = await fetch(url);
-        const data = await res.json();
+        const data = await cachedFetchJson(url, { ttlMs: 60_000 });
         if (data.status === 'success') {
           // Combine or store separately. Let's store separately in suggestions.
           // We'll update the render logic below.
@@ -215,7 +218,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
           className={`flex items-center gap-2 bg-[#0E7C66]/50 hover:bg-[#0E7C66]/80 border border-[#0E7C66]/40 rounded-2xl px-4 h-14 transition-all group ${mobile ? 'w-full justify-between' : ''}`}
         >
           <div className="w-8 h-8 rounded-xl bg-[#083325]/50 flex items-center justify-center text-emerald-100 group-hover:bg-[#0E7C66] group-hover:text-white transition-all">
-            <MapPin size={16} />
+            <MapPinArea size={16} weight="duotone" />
           </div>
           <div className="text-left">
             <p className="text-[10px] font-bold text-emerald-200/70 uppercase tracking-tight leading-none mb-1">Your Location</p>
@@ -223,7 +226,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
               {pincode ? (selectedState ? `${pincode}, ${selectedState}` : pincode) : (selectedDistrict || selectedState || 'Select District')}
             </p>
           </div>
-          <ChevronDown size={14} className={`text-emerald-200/80 transition-transform duration-300 ${isLocationOpen ? 'rotate-180' : ''}`} />
+          <CaretDown size={14} weight="bold" className={`text-emerald-200/80 transition-transform duration-300 ${isLocationOpen ? 'rotate-180' : ''}`} />
         </button>
 
         {isLocationOpen && (
@@ -237,7 +240,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
                 disabled={isDetecting}
                 className="w-full flex items-center justify-center gap-2 rounded-2xl bg-[#0E7C66]/5 hover:bg-[#0E7C66]/10 px-4 py-2.5 text-xs font-black text-[#0E7C66] transition-all disabled:opacity-50 border border-[#0E7C66]/10"
               >
-                <Navigation size={14} className={isDetecting ? 'animate-spin' : ''} />
+                <NavigationArrow size={14} weight="fill" className={isDetecting ? 'animate-spin' : ''} />
                 {isDetecting ? 'Detecting Location...' : 'Use Current Location'}
               </button>
 
@@ -269,7 +272,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
                   </select>
                   {isLoadingLocations && (
                     <div className="absolute right-4 top-1/2 -translate-y-1/2">
-                      <Loader2 size={16} className="animate-spin text-[#0E7C66]" />
+                      <CircleNotch size={16} weight="bold" className="animate-spin text-[#0E7C66]" />
                     </div>
                   )}
                 </div>
@@ -297,7 +300,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
 
               {!pincode && (
                 <div className="flex items-center gap-3 p-4 bg-[#0E7C66]/5 rounded-2xl text-[#0E7C66] border border-[#0E7C66]/10">
-                  <Navigation size={18} />
+                  <NavigationArrow size={18} weight="duotone" />
                   <p className="text-xs font-bold leading-tight">
                     Please select your location to find nearby specialists.
                   </p>
@@ -311,7 +314,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
       {/* Main Search Bar */}
       <div className={`relative ${mobile ? 'w-full' : 'w-80 xl:w-96'}`} ref={searchRef}>
         <div className="flex items-center bg-[#0E7C66]/50 border border-[#0E7C66]/40 focus-within:border-[#0E7C66] focus-within:bg-[#083325]/85 focus-within:shadow-lg rounded-2xl px-4 h-14 transition-all group">
-          <Search size={18} className="text-emerald-200/70 group-focus-within:text-white transition-colors" />
+          <MagnifyingGlass size={18} weight="duotone" className="text-emerald-200/70 group-focus-within:text-white transition-colors" />
           <input 
             type="text" 
             placeholder="Search doctors, specialities..."
@@ -323,7 +326,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
             }}
             onFocus={() => setShowSuggestions(true)}
           />
-          {isLoadingSuggestions && <Loader2 size={16} className="animate-spin text-emerald-200 ml-2" />}
+          {isLoadingSuggestions && <CircleNotch size={16} weight="bold" className="animate-spin text-emerald-200 ml-2" />}
         </div>
 
         <AnimatePresence>
@@ -338,7 +341,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
                 {!latitude && !longitude && !selectedDistrict ? (
                   <div className="p-8 text-center animate-in fade-in zoom-in duration-300">
                     <div className="w-12 h-12 bg-primary/5 rounded-2xl flex items-center justify-center mx-auto mb-4 text-primary">
-                      <MapPin size={24} />
+                      <MapPinArea size={24} weight="duotone" />
                     </div>
                     <p className="text-sm font-black text-gray-900 mb-1 uppercase tracking-tight">Location Required</p>
                     <p className="text-[11px] font-bold text-gray-400 leading-relaxed px-4">
@@ -376,7 +379,7 @@ export default function HeaderSearch({ mobile = false }: { mobile?: boolean } = 
                                   {clinic.images?.[0] ? (
                                     <img src={resolveImageUrl(clinic.images[0]) || ''} alt="" className="w-full h-full object-cover" />
                                   ) : (
-                                    <Search size={20} />
+                                    <MagnifyingGlass size={20} weight="duotone" />
                                   )}
                                 </div>
                                 <div className="flex-1 min-w-0">

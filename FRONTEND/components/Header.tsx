@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
-import { Menu, X } from 'lucide-react';
+import { List, X } from '@phosphor-icons/react/dist/ssr';
 import { usePathname } from 'next/navigation';
 import ProfileDropdown from './ProfileDropdown';
 import HeaderSearch from './HeaderSearch';
@@ -66,7 +66,7 @@ const Header = () => {
                 className="xl:hidden p-2 text-emerald-100 hover:bg-[#0E7C66]/50 rounded-lg transition-colors"
                 aria-label="Toggle menu"
               >
-                {isMobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
+                {isMobileMenuOpen ? <X size={24} weight="bold" /> : <List size={24} weight="bold" />}
               </button>
             </div>
           </div>

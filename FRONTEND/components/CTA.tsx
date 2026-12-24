@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, Info } from 'lucide-react';
+import { ArrowRight, Info } from '@phosphor-icons/react/dist/ssr';
 import Link from 'next/link';
 import Section from './ui/Section';
 import Container from './ui/Container';
@@ -45,13 +45,13 @@ const CTA = ({
                   className="btn-primary-custom w-full sm:w-auto"
                 >
                   {primaryButtonText}
-                  <ArrowRight size={16} className="ml-2 transform group-hover:translate-x-1 transition-transform" />
+                  <ArrowRight size={16} weight="bold" className="ml-2 transform group-hover:translate-x-1 transition-transform" />
                 </Link>
                 <Link
                   href="/specialties"
                   className="btn-secondary-custom w-full sm:w-auto"
                 >
-                  <Info size={16} className="mr-2" />
+                  <Info size={16} weight="duotone" className="mr-2" />
                   {secondaryButtonText}
                 </Link>
               </div>
